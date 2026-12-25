@@ -1919,19 +1919,22 @@ body.admin-view footer {
     margin-top: 24px;
 }
 
-/* Stylish typography for homepage book cover */
+/* Refined literary typography for book cover */
 
 .manuscript h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 34px;
-    font-weight: 600;
-    line-height: 1.25;
-    letter-spacing: -0.5px;
-    color: #593b38;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.7px;
+    color: #563b35;
+    margin: 28px 0 20px;
 }
 
 .manuscript h2 span {
-    color: #87504b;
+    display: inline-block;
+    margin-top: 5px;
+    color: #963f37;
     font-style: italic;
     font-weight: 500;
 }
