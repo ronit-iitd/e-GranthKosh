@@ -36,13 +36,17 @@ a {
 }
 
 button,
-input {
+input,
+select,
+textarea {
     font: inherit;
 }
 
 button:focus-visible,
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
     outline: 2px solid var(--red-soft);
     outline-offset: 3px;
 }
@@ -628,6 +632,47 @@ footer a {
     margin-top: 18px;
 }
 
+
+/* Application status indicator */
+
+.application-status-indicator {
+    margin: 22px 0;
+}
+
+.application-status-indicator span {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: var(--rose-pale);
+    color: var(--red);
+    border: 1px solid var(--line);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+
+/* Rejection information */
+
+#rejectionReasonContainer {
+    margin-top: 20px;
+    padding: 16px;
+    border: 1px solid var(--line);
+    background: var(--rose-wash);
+    text-align: left;
+}
+
+#rejectionReasonContainer h3 {
+    margin: 0 0 8px;
+    font-size: 14px;
+}
+
+#rejectionReasonContainer p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
 .auth-layout aside > p:not(.eyebrow) {
     max-width: 360px;
     color: var(--muted);
@@ -695,7 +740,10 @@ footer a {
     background: var(--line);
 }
 
+
+
 /* Login and registration fields */
+
 form:not(.search) > label {
     display: block;
     margin: 11px 0 5px;
@@ -703,7 +751,11 @@ form:not(.search) > label {
     font-weight: 600;
 }
 
+/* Input, dropdown and textarea styling */
+
 form:not(.search) > input,
+form:not(.search) > select,
+form:not(.search) > textarea,
 .pass input {
     width: 100%;
     padding: 11px;
@@ -711,13 +763,42 @@ form:not(.search) > input,
     border-radius: 0;
     background: #fff;
     font-size: 12px;
+    color: var(--ink);
 }
 
+/* Dropdown fields */
+
+form:not(.search) > select {
+    min-height: 42px;
+    cursor: pointer;
+}
+
+/* Text areas */
+
+form:not(.search) > textarea {
+    min-height: 90px;
+    line-height: 1.7;
+    resize: vertical;
+}
+
+/* Google account email field */
+
+form:not(.search) > input[readonly] {
+    background: var(--rose-wash);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+/* Focus styling */
+
 form:not(.search) > input:focus,
+form:not(.search) > select:focus,
+form:not(.search) > textarea:focus,
 .pass input:focus {
     border-color: #b9857b;
     outline: 1px solid #b9857b;
 }
+
 
 .pass {
     position: relative;
@@ -793,6 +874,12 @@ form:not(.search) > input:focus,
 
 .page.active {
     display: block;
+}
+
+/* Respect HTML hidden attributes */
+
+[hidden] {
+    display: none !important;
 }
 
 /* Responsive layouts */
@@ -959,4 +1046,875 @@ form:not(.search) > input:focus,
 
 .social-icons a:hover img {
     opacity: 0.6;
+}
+
+/* =====================================
+   FORGOT PASSWORD PAGE — UI REFINEMENT
+   ===================================== */
+
+#forgotPassword .auth-layout {
+    grid-template-columns: 1fr 1fr;
+    gap: 8%;
+    max-width: 1280px;
+    padding: 65px 8%;
+}
+
+#forgotPassword .auth-layout aside h1 {
+    font-size: clamp(44px, 4.8vw, 64px);
+    line-height: 1.12;
+    margin-bottom: 22px;
+}
+
+#forgotPassword .auth-layout aside > p:not(.eyebrow) {
+    max-width: 390px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+#forgotPassword .auth-layout blockquote {
+    margin-top: 28px;
+    font-size: 20px;
+}
+
+/* Recovery form card */
+
+#forgotPassword .auth-card {
+    width: min(100%, 500px);
+    padding: 42px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    box-shadow: 0 18px 45px rgba(55, 38, 30, 0.07);
+}
+
+#forgotPassword .auth-card .eyebrow {
+    margin-top: 0;
+    margin-bottom: 14px;
+    letter-spacing: 1.3px;
+}
+
+#forgotPassword .auth-card h2 {
+    margin-bottom: 10px;
+    font-size: 29px;
+}
+
+#forgotPassword .auth-card > p:not(.eyebrow) {
+    margin-bottom: 24px;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Email field */
+
+#forgotPasswordForm > label {
+    margin: 16px 0 8px;
+    font-size: 12px;
+}
+
+#forgotPasswordForm > input {
+    min-height: 50px;
+    margin-bottom: 14px;
+    padding: 13px 14px;
+    border: 1px solid #ded5d0;
+    background: #fff;
+    font-size: 13px;
+}
+
+#forgotPasswordForm > input:focus {
+    border-color: var(--red-soft);
+    outline: 1px solid var(--red-soft);
+}
+
+/* Send reset link button */
+
+#forgotPasswordForm .btn {
+    min-height: 50px;
+    font-size: 13px;
+    letter-spacing: 0.2px;
+}
+
+/* Feedback and return link */
+
+#forgotPasswordMessage {
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+#forgotPassword .auth-card .switch {
+    margin-top: 24px;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* Responsive layout */
+
+@media (max-width: 800px) {
+    #forgotPassword .auth-layout {
+        padding: 42px 6%;
+    }
+
+    #forgotPassword .auth-card {
+        margin: auto;
+    }
+}
+
+@media (max-width: 560px) {
+    #forgotPassword .auth-layout {
+        padding: 28px 5%;
+    }
+
+    #forgotPassword .auth-card {
+        padding: 28px 22px;
+    }
+
+    #forgotPassword .auth-card h2 {
+        font-size: 25px;
+    }
+}
+
+/* =====================================
+   APPLICANT DETAILS ACTION BUTTONS
+   ===================================== */
+
+.application-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 24px;
+}
+
+/* Keep Approve and Reject together horizontally */
+.application-actions > #pendingReviewActions,
+.application-actions > #superAdminActions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+}
+
+/* Respect hidden attributes */
+.application-actions > #pendingReviewActions[hidden],
+.application-actions > #superAdminActions[hidden] {
+    display: none !important;
+}
+
+/* Consistent button sizing */
+.application-actions .btn {
+    width: auto;
+    margin: 0;
+    white-space: nowrap;
+}
+/* =====================================
+   ADMIN APPLICANT RECORDS
+   ===================================== */
+
+.applications-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.application-record {
+    width: 100%;
+}
+
+/* Applicant summary row */
+
+.application-record-summary {
+    appearance: none;
+    -webkit-appearance: none;
+
+    display: grid;
+    grid-template-columns:
+        50px
+        minmax(130px, 1fr)
+        minmax(190px, 1.4fr)
+        minmax(190px, 1.2fr)
+        110px;
+
+    align-items: center;
+    gap: 16px;
+
+    width: 100%;
+    padding: 18px 20px;
+
+    border: 1px solid var(--line);
+    border-radius: 6px;
+
+    background: #ffffff;
+    color: var(--ink);
+
+    font-family: 'DM Sans', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.application-record-summary:hover {
+    background: var(--rose-wash);
+    border-color: #cbb7ac;
+}
+
+/* Application number */
+
+.application-record-number {
+    color: var(--red);
+    font-weight: 700;
+}
+
+/* Applicant name */
+
+.application-record-name {
+    font-weight: 700;
+}
+
+/* Email */
+
+.application-record-email {
+    color: var(--muted);
+    overflow-wrap: anywhere;
+}
+
+/* Submission date */
+
+.application-record-date {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Status badge */
+
+.application-record-status {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: #fff2d7;
+    color: #946000;
+}
+
+.status-approved {
+    background: #e4f3e8;
+    color: #286b39;
+}
+
+.status-rejected {
+    background: #f9e5e3;
+    color: #a12e2e;
+}
+
+.status-unknown {
+    background: #eeeeee;
+    color: #555555;
+}
+
+/* Responsive applicant records */
+
+@media (max-width: 900px) {
+
+    .application-record-summary {
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: 8px 12px;
+    }
+
+    .application-record-email,
+    .application-record-date,
+    .application-record-status {
+        grid-column: 2;
+    }
+
+}
+
+/* =====================================
+   RESEARCHER LANGUAGE SELECTION
+   ===================================== */
+
+.language-dashboard-container {
+    width: 100%;
+    max-width: 1200px;
+    min-height: calc(100vh - 230px);
+    margin: 0 auto;
+    padding: 75px 6%;
+}
+
+.language-dashboard-intro {
+    max-width: 760px;
+    margin: 0 auto 55px;
+    text-align: center;
+}
+
+.language-dashboard-intro h1 {
+    margin: 14px 0;
+    font: 500 clamp(34px, 4vw, 48px)/1.2
+        'Playfair Display', serif;
+    color: var(--ink);
+}
+
+.language-dashboard-intro > p:last-child {
+    max-width: 650px;
+    margin: 16px auto 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* Language selection heading */
+
+.language-selection h2 {
+    margin-bottom: 28px;
+    text-align: center;
+    font: 500 25px 'Playfair Display', serif;
+}
+
+
+/* Two language cards */
+
+.language-choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+}
+
+.language-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    min-height: 300px;
+    padding: 38px;
+
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--ink);
+
+    text-decoration: none;
+    transition: transform 0.2s ease,
+                box-shadow 0.2s ease,
+                border-color 0.2s ease;
+}
+
+.language-card:hover {
+    transform: translateY(-4px);
+    border-color: #c9aaa1;
+    box-shadow: 0 10px 28px rgba(41, 38, 36, 0.07);
+}
+
+
+/* Bengali and Odia scripts */
+
+.language-script {
+    display: block;
+    margin-bottom: 22px;
+    color: var(--red);
+    font-family: 'Noto Serif Bengali', serif;
+    font-size: 43px;
+    line-height: 1.4;
+}
+
+.language-card:nth-child(2) .language-script {
+    font-family: serif;
+}
+
+
+/* Card headings */
+
+.language-card h3 {
+    margin: 0 0 12px;
+    font: 600 23px 'Playfair Display', serif;
+}
+
+
+/* Card descriptions */
+
+.language-card p {
+    max-width: 390px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* Explore link */
+
+.language-explore {
+    display: inline-block;
+    margin-top: auto;
+    padding-top: 25px;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.language-card:hover .language-explore {
+    color: var(--red-dark);
+}
+
+
+/* =====================================
+   LANGUAGE COLLECTION PAGES
+   ===================================== */
+
+.language-collection-page {
+    max-width: 1050px;
+    min-height: calc(100vh - 230px);
+    margin: 0 auto;
+    padding: 65px 7%;
+}
+
+.language-collection-page > a {
+    display: inline-block;
+    margin-bottom: 45px;
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.language-collection-page > h1 {
+    margin: 12px 0;
+    color: var(--red);
+    font: 600 42px/1.5 serif;
+}
+
+.language-collection-page > h2 {
+    margin: 0 0 16px;
+    font: 500 27px 'Playfair Display', serif;
+}
+
+.language-collection-page > p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.collection-placeholder {
+    margin-top: 35px;
+    padding: 35px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* Responsive layout */
+
+@media (max-width: 700px) {
+
+    .language-dashboard-container {
+        padding: 45px 6%;
+    }
+
+    .language-dashboard-intro {
+        margin-bottom: 38px;
+    }
+
+    .language-choice-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .language-card {
+        min-height: 260px;
+        padding: 28px;
+    }
+
+    .language-collection-page {
+        padding: 40px 6%;
+    }
+
+}
+
+/* ADMIN FORGOT PASSWORD */
+
+.admin-forgot-password {
+    margin: 8px 0 15px;
+    text-align: right;
+    font-size: 11px;
+}
+
+.admin-forgot-password a {
+    color: var(--red);
+    font-weight: 600;
+}
+
+.admin-forgot-password a:hover {
+    color: var(--red-dark);
+    text-decoration: underline;
+}
+
+/* =====================================
+   GOOGLE REGISTRATION PASSWORD FIELDS
+   ===================================== */
+
+#googlePasswordSetupFields {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+}
+
+#googlePasswordSetupFields > label {
+    display: block;
+    width: 100%;
+    margin: 11px 0 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#googlePasswordSetupFields > input {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px;
+    margin-bottom: 10px;
+    border: 1px solid #ded5d0;
+    background: #fff;
+    color: var(--ink);
+    font: 12px 'DM Sans', Arial, sans-serif;
+}
+
+#googlePasswordSetupFields > input:focus {
+    border-color: #b9857b;
+    outline: 1px solid #b9857b;
+}
+
+/* Fix spacing in the email registration form */
+
+#emailRegistrationForm {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+#emailRegistrationForm > label {
+    display: block;
+    margin: 11px 0 5px;
+}
+
+#emailRegistrationForm > input {
+    display: block;
+    width: 100%;
+    margin: 0 0 12px;
+}
+
+#emailRegistrationForm > button {
+    display: block;
+    width: 100%;
+    margin-top: 8px;
+}
+
+#emailRegistrationForm > .message {
+    margin: 10px 0 0;
+}
+
+/* Hide public website footer in Admin Portal */
+
+body.admin-view footer {
+    display: none;
+}
+/* =====================================
+   GLOBAL PAGE TRANSITIONS
+   ===================================== */
+
+.page.active {
+    animation: pageEntrance 250ms ease-out both;
+}
+
+@keyframes pageEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+    .page.active {
+        animation: none;
+    }
+}
+/* Header: alignment of both project logos */
+
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-shrink: 0;
+}
+
+/* New QR-style logo */
+.partner-logo {
+    display: block;
+    width: 76px;
+    height: 76px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* Existing e-GranthKosh wordmark */
+.brand-group .brand-logo {
+    width: 170px;
+    max-height: 65px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Responsive logo sizing */
+@media (max-width: 560px) {
+    .brand-group {
+        gap: 8px;
+    }
+
+    .partner-logo {
+        width: 56px;
+        height: 56px;
+    }
+
+    .brand-group .brand-logo {
+        width: 145px;
+        max-height: 60px;
+    }
+}
+/* =====================================
+   ADMIN DASHBOARD — OVERVIEW
+   ===================================== */
+
+.admin-dashboard-heading-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.admin-dashboard-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+/* Notification bell */
+
+.admin-notification-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    background: #ffffff;
+    font-size: 19px;
+    cursor: pointer;
+}
+
+.admin-notification-count {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    min-width: 19px;
+    height: 19px;
+    padding: 2px 5px;
+    border-radius: 20px;
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    text-align: center;
+}
+
+/* Application overview cards */
+
+.admin-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 30px 0;
+}
+
+.admin-overview-card {
+    padding: 22px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+}
+
+.admin-overview-card p {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-overview-card strong {
+    color: var(--ink);
+    font: 600 32px 'Playfair Display', serif;
+}
+
+/* Recent activity */
+
+.admin-activity-section {
+    margin: 35px 0;
+    padding: 25px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+}
+
+.admin-section-heading h2 {
+    margin: 0 0 5px;
+    font: 600 23px 'Playfair Display', serif;
+}
+
+.admin-section-heading p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.admin-activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.admin-activity-item {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+}
+
+.admin-activity-item p {
+    margin: 0;
+    font-size: 12px;
+}
+
+.admin-activity-item small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+/* Pending notification panel */
+
+.admin-notifications-panel {
+    margin: 25px 0;
+    padding: 25px;
+    border: 1px solid var(--line);
+    background: #ffffff;
+}
+
+.admin-notifications-panel h2 {
+    margin-top: 0;
+    font: 600 22px 'Playfair Display', serif;
+}
+
+.admin-notification-item {
+    padding: 14px 0;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+}
+
+/* Responsive dashboard */
+
+@media (max-width: 900px) {
+    .admin-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .admin-dashboard-heading-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-dashboard-actions {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .admin-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .admin-overview-card {
+        padding: 16px;
+    }
+
+    .admin-overview-card strong {
+        font-size: 26px;
+    }
+
+    .admin-activity-section,
+    .admin-notifications-panel {
+        padding: 18px;
+    }
+}
+
+/* =====================================
+   ADMIN PASSWORD RECOVERY — FORM FIX
+   ===================================== */
+
+#adminPasswordResetForm {
+    display: flex;
+    flex-direction: column;
+}
+
+#adminPasswordResetForm > label {
+    display: block;
+    margin: 12px 0 7px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#adminPasswordResetForm > input {
+    display: block;
+    width: 100%;
+    min-height: 50px;
+    box-sizing: border-box;
+    margin: 0 0 16px;
+    padding: 13px 14px;
+    border: 1px solid #ded5d0;
+    border-radius: 0;
+    background: #fff;
+    color: var(--ink);
+    font-size: 13px;
+}
+
+#adminPasswordResetForm > input:focus {
+    border-color: var(--red-soft);
+    outline: 1px solid var(--red-soft);
+}
+
+#adminPasswordResetForm > button {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    box-sizing: border-box;
+    margin: 0;
+    line-height: 1.2;
+}
+
+#adminPasswordResetMessage {
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+#adminPasswordReset .auth-card .switch {
+    margin-top: 24px;
 }

@@ -31,14 +31,26 @@
          ========================================= -->
     <header class="header">
 
-        <!-- Website logo and name -->
-       <a class="brand" href="#home" data-page="home">
+       <!-- Header logos -->
+<div class="brand-group">
+
+    <!-- New QR-style logo on the left -->
     <img
-        src="Logos/granthkosh.png"
-        alt="e-GranthKosh"
-        class="brand-logo"
+        src="Logos/Main_Logo.svg"
+        alt="e-GranthKosh Main Logo"
+        class="partner-logo"
     >
-</a>
+
+    <!-- Existing e-GranthKosh logo on the right -->
+    <a class="brand" href="#home" data-page="home">
+        <img
+            src="Logos/granthkosh.png"
+            alt="e-GranthKosh"
+            class="brand-logo"
+        >
+    </a>
+
+</div>
 
         <!-- Mobile navigation toggle -->
 
@@ -49,14 +61,23 @@
         <nav id="mainNav">
     <a href="#home" data-page="home" id="homeLink">Home</a>
 
-    <a href="#dashboard" data-page="dashboard" id="dashboardLink"
-       style="display: none;">Dashboard</a>
+    <a href="#dashboard"
+   data-page="dashboard"
+   data-admin-view="overview"
+   id="dashboardLink"
+   style="display: none;">
+    Dashboard
+</a>
 
     <a href="#login" data-page="login">Log in</a>
 
     <a class="btn small" href="#register" data-page="register">
         Create account
     </a>
+
+    <a href="#adminLogin" data-page="adminLogin" id="adminLoginLink">
+    Admin Login
+</a>
 </nav>
 
     </header>
@@ -142,7 +163,7 @@
         </div>
 
         <div class="team-column">
-            <h4>STUDENTS</h4>
+            <h4>RESEARCHERS</h4>
             <p>Ronit Das</p>
             <p>Sai Sudeep Das</p>
         </div>
@@ -316,342 +337,1425 @@
         </section>
         <!-- END OF LOGIN PAGE -->
 
-
         <!-- =====================================
-             3C. REGISTRATION PAGE
-             New users create an account
-             ===================================== -->
-        <section id="register" class="page auth-page">
+     FORGOT PASSWORD PAGE
+     ===================================== -->
 
-            <div class="auth-layout">
+<section id="forgotPassword" class="page auth-page">
 
-                <!-- Registration page introduction -->
-                <aside>
+    <div class="auth-layout">
 
-                    <!-- <p class="eyebrow">
-                        Join the conversation
-                    </p> -->
+        <aside>
 
-                    <h1>
-                        Begin your<br>
-                        <em>research journey.</em>
-                    </h1>
+            <h1>
+                Recover your<br>
+                <em>account.</em>
+            </h1>
 
-                    <p>
-                        Create your profile to explore Bengali literary heritage
-                         through digitised texts and computational research.
-                    </p>
-
-                    <blockquote>
-                        “New questions begin with the texts we preserve.”
-                    </blockquote>
-
-                </aside>
-
-
-                <!-- Registration form card -->
-                <section class="auth-card">
-
-                    <p class="eyebrow">
-                        Get started
-                    </p>
-
-                    <h2>Create your account</h2>
-
-                    <p class="muted">
-                        A space for reading, learning, and research.
-                    </p>
-
-
-                    <!-- Social registration buttons -->
-                    <button
-                        class="social"
-                        type="button"
-                        data-provider="Google"
-                    >
-                        Sign up with Google
-                    </button>
-
-                    <button
-                        class="social"
-                        type="button"
-                        data-provider="GitHub"
-                    >
-                        Sign up with GitHub
-                    </button>
-
-
-                    <div class="or">
-                        or register with email
-                    </div>
-
-
-                    <!-- New account registration form -->
-                    <form id="registerForm">
-
-                        <!-- Full name -->
-                        <label for="name">
-                            Full name
-                        </label>
-
-                        <input
-                            id="name"
-                            type="text"
-                            placeholder="Your name"
-                            minlength="2"
-                            required
-                        >
-
-
-                        <!-- Email address -->
-                        <label for="regEmail">
-                            Email address
-                        </label>
-
-                        <input
-                            id="regEmail"
-                            type="email"
-                            placeholder="you@example.com"
-                            required
-                        >
-
-
-                        <!-- New password with visibility toggle -->
-                        <label for="regPassword">
-                            Create password
-                        </label>
-
-                        <div class="pass">
-
-                            <input
-                                id="regPassword"
-                                type="password"
-                                placeholder="At least 8 characters"
-                                minlength="8"
-                                required
-                            >
-
-                            <button
-                                type="button"
-                                data-toggle="regPassword"
-                            >
-                                Show
-                            </button>
-
-                        </div>
-
-
-                        <!-- Confirm password -->
-                        <label for="confirm">
-                            Confirm password
-                        </label>
-
-                        <input
-                            id="confirm"
-                            type="password"
-                            placeholder="Enter password again"
-                            minlength="8"
-                            required
-                        >
-
-
-                        <!-- Prototype acknowledgement -->
-                        <label class="check terms">
-
-                            <input
-                                id="terms"
-                                type="checkbox"
-                                required
-                            >
-
-                            I understand that I must verify my email before logging in.
-
-                        </label>
-
-
-                        <!-- Submit registration form -->
-                        <button class="btn full">
-                            Create account →
-                        </button>
-
-                        <!-- Registration feedback message -->
-                        <p
-                            id="registerMessage"
-                            class="message"
-                            aria-live="polite"
-                        ></p>
-
-                    </form>
-
-
-                    <!-- Link back to login page -->
-                    <p class="switch">
-                        Already have an account?
-                        <a href="#login" data-page="login">
-                            Log in
-                        </a>
-                    </p>
-
-
-                    <!-- Prototype warning -->
-                    <p class="disclaimer">
-                        Your account information is managed securely through Firebase Authentication.
-                    </p>
-
-                </section>
-
-            </div>
-
-        </section>
-        <!-- END OF REGISTRATION PAGE -->
-
-
-<!-- EMAIL VERIFICATION SUCCESS PAGE -->
-<section id="emailVerified" class="page auth-page">
-
-    <div class="verification-layout">
-
-        <section class="auth-card verification-card">
-
-            <p class="eyebrow">Account verification</p>
-
-            <h2>Email verified successfully!</h2>
-
-            <p class="muted">
-                Your email address has been verified.
-                Your account is now ready to use.
+            <p>
+                Regain access to your e-GranthKosh research account
+                by resetting your password.
             </p>
 
-            <a href="#login" data-page="login" class="btn full">
-                Log in →
-            </a>
+            <blockquote>
+                “Your research journey continues.”
+            </blockquote>
+
+        </aside>
+
+
+        <section class="auth-card">
+
+            <p class="eyebrow">ACCOUNT RECOVERY</p>
+
+            <h2>Forgot your password?</h2>
+
+            <p class="muted">
+                Enter the email address linked to your
+                e-GranthKosh account. We will send you a
+                password-reset link.
+            </p>
+
+
+            <form id="forgotPasswordForm">
+
+                <label for="resetEmail">
+                    Registered email address
+                </label>
+
+                <input
+                    id="resetEmail"
+                    type="email"
+                    placeholder="Enter your registered email"
+                    autocomplete="email"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="btn full"
+                    id="sendResetLinkButton">
+
+                    Send Reset Link →
+
+                </button>
+
+                <p
+                    id="forgotPasswordMessage"
+                    class="message"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+
+            <p class="switch">
+                Remember your password?
+                <a href="#login" data-page="login">
+                    Return to Login
+                </a>
+            </p>
 
         </section>
 
     </div>
 
 </section>
-<!-- END OF EMAIL VERIFICATION SUCCESS PAGE -->
+
+<!-- END OF FORGOT PASSWORD PAGE -->
+
+        <!-- =====================================
+     ADMINISTRATOR LOGIN PAGE
+     ===================================== -->
+
+<section id="adminLogin" class="page auth-page">
+
+    <div class="auth-layout">
+
+        <aside>
+
+            <p class="eyebrow">Administration</p>
+
+            <h1>
+                Manage your<br>
+                <em>research community.</em>
+            </h1>
+
+            <p>
+                Administrative access to manage registrations,
+                review applications and oversee e-GranthKosh users.
+            </p>
+
+        </aside>
 
 
-<!-- DASHBOARD PAGE -->
-<section id="dashboard" class="page dashboard-page">
+        <section class="auth-card">
+
+            <p class="eyebrow">Administrator access</p>
+
+            <h2>Admin Login</h2>
+
+            <p class="muted">
+                Sign in using your authorised administrator account.
+            </p>
+
+
+            <form id="adminLoginForm">
+
+                <label for="adminEmail">
+                    Administrator email
+                </label>
+
+                <input
+                    id="adminEmail"
+                    name="email"
+                    type="email"
+                    placeholder="Enter administrator email"
+                    autocomplete="username"
+                    required
+                >
+
+
+                <label for="adminPassword">
+                    Password
+                </label>
+
+                <input
+                    id="adminPassword"
+                    name="password"
+                    type="password"
+                    placeholder="Enter password"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <!-- forgot password -->
+
+                <p class="admin-forgot-password">
+   <a href="#adminPasswordReset" data-page="adminPasswordReset">
+    Forgot password?
+</a>
+</p>
+
+
+                <button
+                    class="btn full"
+                    type="submit"
+                    id="adminLoginButton">
+
+                    Admin Sign In →
+
+                </button>
+
+
+                <p
+                    id="adminLoginMessage"
+                    class="message"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+
+            <p class="switch">
+                <a href="#home" data-page="home">
+                    ← Return to homepage
+                </a>
+            </p>
+
+        </section>
+
+    </div>
+
+</section>
+
+<!-- END OF ADMINISTRATOR LOGIN PAGE -->
+<!-- =====================================
+     ADMIN PASSWORD RECOVERY
+     ===================================== -->
+
+<section id="adminPasswordReset" class="page auth-page">
+
+    <div class="auth-layout">
+
+        <aside>
+
+            <p class="eyebrow">ACCOUNT RECOVERY</p>
+
+            <h1>
+                Recover your<br>
+                <em>administrator account.</em>
+            </h1>
+
+            <p>
+                Reset your administrator password securely
+                using your registered email address.
+            </p>
+
+        </aside>
+
+
+        <section class="auth-card">
+
+            <p class="eyebrow">Administrator access</p>
+
+            <h2>Reset your password</h2>
+
+            <p class="muted">
+                Enter your registered administrator email.
+                We will send you a secure password-reset link.
+            </p>
+
+
+            <form id="adminPasswordResetForm">
+
+                <label for="resetAdminEmail">
+                    Administrator email
+                </label>
+
+                <input
+                    id="resetAdminEmail"
+                    type="email"
+                    placeholder="Enter administrator email"
+                    autocomplete="email"
+                    required
+                >
+
+                <button
+                    type="submit"
+                    class="btn full"
+                    id="adminPasswordResetButton">
+
+                    Send Reset Link →
+
+                </button>
+
+                <p
+                    id="adminPasswordResetMessage"
+                    class="message"
+                    aria-live="polite">
+                </p>
+
+            </form>
+
+
+            <p class="switch">
+                <a href="#adminLogin" data-page="adminLogin">
+                    ← Back to Admin Login
+                </a>
+            </p>
+
+        </section>
+
+    </div>
+
+</section>
+
+<!-- END OF ADMIN PASSWORD RECOVERY -->
+
+
+<!-- =====================================
+     ADMIN DASHBOARD
+     ===================================== -->
+
+<!-- ADMIN DASHBOARD -->
+
+<section id="adminDashboard" class="page dashboard-page">
 
     <div class="dashboard-layout">
 
-        <!-- Dashboard sidebar -->
+        <!-- Admin sidebar -->
         <aside class="dashboard-sidebar">
 
             <h2>e-GranthKosh</h2>
-            <p>Research Workspace</p>
+            <p>Administration Portal</p>
 
             <nav class="dashboard-nav">
-                <a href="#dashboard" data-page="dashboard" class="active">
-                    Dashboard
+
+                <a href="#adminDashboard"
+                   data-admin-view="applications"
+                   class="active">
+
+                    Applications
+
                 </a>
 
-                <a href="#library" data-page="library">
-                    Digital Library
-                </a>
-
-                <a href="#collections" data-page="collections">
-                    Collections
-                </a>
-
-                <a href="#search" data-page="search">
-                    Advanced Search
-                </a>
-
-                <a href="#saved" data-page="saved">
-                    My Library
-                </a>
-
-                <a href="#research" data-page="research">
-                    Research Tools
-                </a>
-
-                <a href="#contribute" data-page="contribute">
-                    Contribute to Archive
-                </a>
-
-                <a href="#profile" data-page="profile">
-                    My Profile
-                </a>
-
-                <a href="#settings" data-page="settings">
-                    Settings
-                </a>
             </nav>
 
         </aside>
 
 
-        <!-- Dashboard main content -->
+        <!-- Admin main content -->
         <div class="dashboard-main">
 
-            <div class="dashboard-heading">
-                <p class="eyebrow">Your research workspace</p>
+            <!-- ADMIN DASHBOARD HEADER -->
 
-                <h1>Welcome to e-GranthKosh</h1>
+<div class="dashboard-heading">
 
-                <p>
-                    Explore literary heritage, discover digital texts
-                    and work with multilingual collections.
-                </p>
-            </div>
+    <div class="admin-dashboard-heading-row">
 
+        <div>
+            <p class="eyebrow">ADMINISTRATION</p>
+            <h1>Admin Dashboard</h1>
+            <p>Overview of applications and recent activity.</p>
+        </div>
 
-            <!-- Dashboard search -->
-            <div class="dashboard-search">
-                <input
-                    type="search"
-                    placeholder="Search texts, authors, collections..."
-                >
-                <button type="button">Search</button>
-            </div>
+        <div class="admin-dashboard-actions">
 
+            <!-- Notification bell -->
+            <button
+                type="button"
+                class="admin-notification-button"
+                id="adminNotificationButton"
+                aria-label="View pending applications">
 
-            <!-- Dashboard feature cards -->
-            <div class="dashboard-cards">
+                <span aria-hidden="true">🔔</span>
 
-                <article class="dashboard-card">
-                    <h3>Digital Library</h3>
-                    <p>Explore digitised literary texts and manuscripts.</p>
-                    <a href="#library" data-page="library">Explore library →</a>
-                </article>
+                <span
+                    class="admin-notification-count"
+                    id="adminNotificationCount">
+                    0
+                </span>
 
-                <article class="dashboard-card">
-                    <h3>Language Collections</h3>
-                    <p>Browse literary collections across Indian languages.</p>
-                    <a href="#collections" data-page="collections">Browse collections →</a>
-                </article>
+            </button>
 
-                <article class="dashboard-card">
-                    <h3>Research Tools</h3>
-                    <p>Access computational tools for textual research.</p>
-                    <a href="#research" data-page="research">Explore tools →</a>
-                </article>
-
-                <article class="dashboard-card">
-                    <h3>My Library</h3>
-                    <p>Access your saved texts and reading materials.</p>
-                    <a href="#saved" data-page="saved">View saved texts →</a>
-                </article>
-
-            </div>
-
-
-            <!-- Recent activity -->
-            <section class="dashboard-recent">
-                <h2>Recently accessed</h2>
-                <p>Your recently accessed texts will appear here.</p>
-            </section>
+            <!-- Admin logout -->
+            <button
+                type="button"
+                class="btn"
+                id="adminLogoutButton">
+                Admin Logout
+            </button>
 
         </div>
 
     </div>
 
+    <p id="adminAccountName"></p>
+
+</div>
+
+
+<!-- APPLICATION OVERVIEW -->
+<section id="adminOverviewSection" hidden>
+
+<section class="admin-overview-grid">
+
+    <article class="admin-overview-card">
+        <p>Total Applications</p>
+        <strong id="totalApplicationsCount">0</strong>
+    </article>
+
+    <article class="admin-overview-card">
+        <p>Pending Applications</p>
+        <strong id="pendingApplicationsCount">0</strong>
+    </article>
+
+    <article class="admin-overview-card">
+        <p>Approved Applications</p>
+        <strong id="approvedApplicationsCount">0</strong>
+    </article>
+
+    <article class="admin-overview-card">
+        <p>Rejected Applications</p>
+        <strong id="rejectedApplicationsCount">0</strong>
+    </article>
+
 </section>
+
+
+<!-- RECENT ADMIN ACTIVITY -->
+
+<section id="adminActivitySection" class="admin-activity-section">
+
+    <div class="admin-section-heading">
+        <h2>Recent Activity</h2>
+        <p>Latest application and administrative updates.</p>
+    </div>
+
+    <div
+        id="adminActivityList"
+        class="admin-activity-list">
+
+        <p id="adminActivityMessage">
+            Loading recent activity...
+        </p>
+
+    </div>
+</section>
+</section>
+
+
+<!-- NOTIFICATION PANEL -->
+
+<section
+    id="adminNotificationsPanel"
+    class="admin-notifications-panel"
+    hidden>
+
+    <h2>Pending Applications</h2>
+
+    <div id="adminNotificationsList"></div>
+
+</section>
+
+
+<!-- ALL APPLICATIONS -->
+
+<section id="adminApplicationsSection">
+
+    <h2>Applicant Records</h2>
+
+    <p id="adminApplicationsMessage">
+        Loading applications...
+    </p>
+
+    <div
+        id="applicationsList"
+        class="applications-list">
+
+    </div>
+
+</section>
+
+
+<!-- EXPANDED APPLICANT DETAILS -->
+
+<section
+    id="applicationDetailsPanel"
+    hidden>
+
+    <h2>Applicant Details</h2>
+
+    <div class="applicant-details">
+
+        <p><strong>Full Name:</strong>
+            <span id="detailName"></span>
+        </p>
+
+        <p><strong>Email:</strong>
+            <span id="detailEmail"></span>
+        </p>
+
+        <p><strong>Institution:</strong>
+            <span id="detailInstitution"></span>
+        </p>
+
+        <p><strong>Country:</strong>
+    <span id="detailCountry"></span>
+</p>
+
+<p><strong>City / Place:</strong>
+    <span id="detailCityPlace"></span>
+</p>
+
+        <p><strong>Department:</strong>
+            <span id="detailDepartment"></span>
+        </p>
+
+        <p><strong>Designation:</strong>
+            <span id="detailDesignation"></span>
+        </p>
+
+        <p><strong>Research Interests:</strong>
+            <span id="detailResearchInterests"></span>
+        </p>
+
+        <p><strong>Purpose:</strong>
+            <span id="detailPurpose"></span>
+        </p>
+
+        <p><strong>Application Status:</strong>
+            <span id="detailStatus"></span>
+        </p>
+
+        <p><strong>Submission Date and Time:</strong>
+            <span id="detailSubmittedAt"></span>
+        </p>
+
+        <p><strong>Reviewed By:</strong>
+            <span id="detailReviewedBy"></span>
+        </p>
+
+        <p><strong>Reviewed At:</strong>
+            <span id="detailReviewedAt"></span>
+        </p>
+
+        <p id="detailRejectionReasonContainer" hidden>
+            <strong>Rejection Reason:</strong>
+            <span id="detailRejectionReason"></span>
+        </p>
+
+    </div>
+
+
+    <!-- APPROVE AND REJECT -->
+
+<!-- APPLICATION ACTIONS -->
+
+<div class="application-actions">
+
+    <div id="pendingReviewActions" hidden>
+
+        <button
+            type="button"
+            class="btn"
+            id="approveApplicationButton">
+            Approve
+        </button>
+
+        <button
+            type="button"
+            class="btn"
+            id="rejectApplicationButton">
+            Reject
+        </button>
+
+    </div>
+
+
+    <div id="superAdminActions" hidden>
+
+        <button
+            type="button"
+            class="btn"
+            id="deleteApplicationButton">
+            Delete Application
+        </button>
+
+    </div>
+
+
+    <button
+        type="button"
+        class="btn"
+        id="closeApplicationDetails">
+        ← Back to Applications
+    </button>
+
+</div>
+
+</section>
+</div>
+</div>
+</section>
+
+<!-- END OF ADMIN DASHBOARD -->
+
+
+
+
+        
+<!-- =====================================
+     3C. REGISTRATION PAGE
+     Google authentication followed by
+     user information collection
+     ===================================== -->
+
+<section id="register" class="page auth-page">
+
+    <div class="auth-layout">
+
+        <aside>
+            <h1>
+                Begin your<br>
+                <em>research journey.</em>
+            </h1>
+
+            <p>
+                Create your research profile to explore
+                literary heritage through digitised texts
+                and computational research.
+            </p>
+
+            <blockquote>
+                "New questions begin with the texts we preserve."
+            </blockquote>
+        </aside>
+
+        <section class="auth-card">
+
+            <p class="eyebrow">Registration</p>
+
+            <h2>Create your e-GranthKosh account</h2>
+
+            <p class="muted">
+                Sign in with Google and complete your registration information.
+            </p>
+
+            <!-- STEP 1: GOOGLE AUTHENTICATION -->
+
+            <div id="googleRegistrationStep">
+
+                <!-- EMAIL AND PASSWORD REGISTRATION -->
+
+<form id="emailRegistrationForm">
+
+    <label for="emailRegisterEmail">
+        Email address
+    </label>
+
+    <input
+        id="emailRegisterEmail"
+        name="email"
+        type="email"
+        placeholder="Enter your email address"
+        autocomplete="email"
+        required
+    >
+
+    <label for="emailRegisterPassword">
+        Create password
+    </label>
+
+    <input
+        id="emailRegisterPassword"
+        name="password"
+        type="password"
+        placeholder="Create a password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+    >
+
+    <label for="emailRegisterConfirmPassword">
+        Confirm password
+    </label>
+
+    <input
+        id="emailRegisterConfirmPassword"
+        name="confirmPassword"
+        type="password"
+        placeholder="Confirm your password"
+        minlength="8"
+        autocomplete="new-password"
+        required
+    >
+
+    <button
+        type="submit"
+        class="btn full"
+        id="emailRegistrationButton">
+
+        Register with Email
+
+    </button>
+
+    <p
+        id="emailRegistrationMessage"
+        class="message"
+        aria-live="polite">
+    </p>
+
+</form>
+
+
+
+<!-- EMAIL VERIFICATION INSTRUCTIONS -->
+
+<div id="emailVerificationNotice" hidden>
+
+    <h3>Verify your email address</h3>
+
+    <p class="muted">
+        We have sent a verification link to your email address.
+    </p>
+
+    <p id="emailVerificationNoticeMessage">
+        Please check your inbox and click the verification
+        link to verify your email address.
+    </p>
+
+    <p class="disclaimer">
+        If you cannot find the email, please check your spam folder.
+        After verification, return to e-GranthKosh and log in
+        using your email address and password.
+    </p>
+
+    <a
+        href="#login"
+        class="btn full"
+        data-page="login">
+        Go to Login →
+    </a>
+
+</div>
+
+<p class="muted">
+    Or continue using your Google account.
+</p>
+
+                <button
+                    class="social"
+                    id="googleRegisterButton"
+                    type="button"
+                    data-provider="Google">
+
+                    Continue with Google
+
+                </button>
+
+                <p class="disclaimer">
+                    Your Google account will be used to establish your identity.
+                </p>
+
+            </div>
+
+            <!-- STEP 2: USER INFORMATION FORM -->
+
+            <div id="registrationFormContainer" hidden>
+
+                <form id="registerForm">
+
+                    <label for="appName">Full name</label>
+
+                    <input
+                        id="appName"
+                        name="name"
+                        type="text"
+                        placeholder="Your full name"
+                        minlength="2"
+                        maxlength="100"
+                        required
+                    >
+
+                    <label for="appEmail">Email address</label>
+
+                    <input
+                        id="appEmail"
+                        name="email"
+                        type="email"
+                        placeholder="Your Google email"
+                        readonly
+                        required
+                    >
+
+
+                    <div id="googlePasswordSetupFields">
+
+                    <label for="appPassword">Create password</label>
+
+<input
+    id="appPassword"
+    name="password"
+    type="password"
+    placeholder="Create a password"
+    minlength="8"
+    autocomplete="new-password"
+    required
+>
+
+<label for="confirmPassword">Confirm password</label>
+
+<input
+    id="confirmPassword"
+    name="confirmPassword"
+    type="password"
+    placeholder="Re-enter your password"
+    minlength="8"
+    autocomplete="new-password"
+    required
+>
+
+<p class="disclaimer">
+    Your password must contain at least 8 characters.
+</p>
+
+</div>
+
+                    <label for="institution">
+                        Institution / University
+                    </label>
+
+                    <input
+                        id="institution"
+                        name="institution"
+                        type="text"
+                        placeholder="Your institution"
+                        maxlength="150"
+                        required
+                    >
+
+                    <label for="country">
+    Country
+</label>
+
+<select id="country" name="country" required>
+    <option value="">Select your country</option>
+    <option>Afghanistan</option>
+    <option>Albania</option>
+    <option>Algeria</option>
+    <option>Andorra</option>
+    <option>Angola</option>
+    <option>Antigua and Barbuda</option>
+    <option>Argentina</option>
+    <option>Armenia</option>
+    <option>Australia</option>
+    <option>Austria</option>
+    <option>Azerbaijan</option>
+    <option>Bahamas</option>
+    <option>Bahrain</option>
+    <option>Bangladesh</option>
+    <option>Barbados</option>
+    <option>Belarus</option>
+    <option>Belgium</option>
+    <option>Belize</option>
+    <option>Benin</option>
+    <option>Bhutan</option>
+    <option>Bolivia</option>
+    <option>Bosnia and Herzegovina</option>
+    <option>Botswana</option>
+    <option>Brazil</option>
+    <option>Brunei</option>
+    <option>Bulgaria</option>
+    <option>Burkina Faso</option>
+    <option>Burundi</option>
+    <option>Cabo Verde</option>
+    <option>Cambodia</option>
+    <option>Cameroon</option>
+    <option>Canada</option>
+    <option>Central African Republic</option>
+    <option>Chad</option>
+    <option>Chile</option>
+    <option>China</option>
+    <option>Colombia</option>
+    <option>Comoros</option>
+    <option>Congo (Republic of the)</option>
+    <option>Costa Rica</option>
+    <option>Côte d'Ivoire</option>
+    <option>Croatia</option>
+    <option>Cuba</option>
+    <option>Cyprus</option>
+    <option>Czechia</option>
+    <option>Democratic Republic of the Congo</option>
+    <option>Denmark</option>
+    <option>Djibouti</option>
+    <option>Dominica</option>
+    <option>Dominican Republic</option>
+    <option>Ecuador</option>
+    <option>Egypt</option>
+    <option>El Salvador</option>
+    <option>Equatorial Guinea</option>
+    <option>Eritrea</option>
+    <option>Estonia</option>
+    <option>Eswatini</option>
+    <option>Ethiopia</option>
+    <option>Fiji</option>
+    <option>Finland</option>
+    <option>France</option>
+    <option>Gabon</option>
+    <option>Gambia</option>
+    <option>Georgia</option>
+    <option>Germany</option>
+    <option>Ghana</option>
+    <option>Greece</option>
+    <option>Grenada</option>
+    <option>Guatemala</option>
+    <option>Guinea</option>
+    <option>Guinea-Bissau</option>
+    <option>Guyana</option>
+    <option>Haiti</option>
+    <option>Honduras</option>
+    <option>Hungary</option>
+    <option>Iceland</option>
+    <option>India</option>
+    <option>Indonesia</option>
+    <option>Iran</option>
+    <option>Iraq</option>
+    <option>Ireland</option>
+    <option>Israel</option>
+    <option>Italy</option>
+    <option>Jamaica</option>
+    <option>Japan</option>
+    <option>Jordan</option>
+    <option>Kazakhstan</option>
+    <option>Kenya</option>
+    <option>Kiribati</option>
+    <option>Kuwait</option>
+    <option>Kyrgyzstan</option>
+    <option>Laos</option>
+    <option>Latvia</option>
+    <option>Lebanon</option>
+    <option>Lesotho</option>
+    <option>Liberia</option>
+    <option>Libya</option>
+    <option>Liechtenstein</option>
+    <option>Lithuania</option>
+    <option>Luxembourg</option>
+    <option>Madagascar</option>
+    <option>Malawi</option>
+    <option>Malaysia</option>
+    <option>Maldives</option>
+    <option>Mali</option>
+    <option>Malta</option>
+    <option>Marshall Islands</option>
+    <option>Mauritania</option>
+    <option>Mauritius</option>
+    <option>Mexico</option>
+    <option>Micronesia</option>
+    <option>Moldova</option>
+    <option>Monaco</option>
+    <option>Mongolia</option>
+    <option>Montenegro</option>
+    <option>Morocco</option>
+    <option>Mozambique</option>
+    <option>Myanmar</option>
+    <option>Namibia</option>
+    <option>Nauru</option>
+    <option>Nepal</option>
+    <option>Netherlands</option>
+    <option>New Zealand</option>
+    <option>Nicaragua</option>
+    <option>Niger</option>
+    <option>Nigeria</option>
+    <option>North Korea</option>
+    <option>North Macedonia</option>
+    <option>Norway</option>
+    <option>Oman</option>
+    <option>Pakistan</option>
+    <option>Palau</option>
+    <option>Palestine</option>
+    <option>Panama</option>
+    <option>Papua New Guinea</option>
+    <option>Paraguay</option>
+    <option>Peru</option>
+    <option>Philippines</option>
+    <option>Poland</option>
+    <option>Portugal</option>
+    <option>Qatar</option>
+    <option>Romania</option>
+    <option>Russia</option>
+    <option>Rwanda</option>
+    <option>Saint Kitts and Nevis</option>
+    <option>Saint Lucia</option>
+    <option>Saint Vincent and the Grenadines</option>
+    <option>Samoa</option>
+    <option>San Marino</option>
+    <option>Sao Tome and Principe</option>
+    <option>Saudi Arabia</option>
+    <option>Senegal</option>
+    <option>Serbia</option>
+    <option>Seychelles</option>
+    <option>Sierra Leone</option>
+    <option>Singapore</option>
+    <option>Slovakia</option>
+    <option>Slovenia</option>
+    <option>Solomon Islands</option>
+    <option>Somalia</option>
+    <option>South Africa</option>
+    <option>South Korea</option>
+    <option>South Sudan</option>
+    <option>Spain</option>
+    <option>Sri Lanka</option>
+    <option>Sudan</option>
+    <option>Suriname</option>
+    <option>Sweden</option>
+    <option>Switzerland</option>
+    <option>Syria</option>
+    <option>Tajikistan</option>
+    <option>Tanzania</option>
+    <option>Thailand</option>
+    <option>Timor-Leste</option>
+    <option>Togo</option>
+    <option>Tonga</option>
+    <option>Trinidad and Tobago</option>
+    <option>Tunisia</option>
+    <option>Türkiye</option>
+    <option>Turkmenistan</option>
+    <option>Tuvalu</option>
+    <option>Uganda</option>
+    <option>Ukraine</option>
+    <option>United Arab Emirates</option>
+    <option>United Kingdom</option>
+    <option>United States</option>
+    <option>Uruguay</option>
+    <option>Uzbekistan</option>
+    <option>Vanuatu</option>
+    <option>Vatican City</option>
+    <option>Venezuela</option>
+    <option>Vietnam</option>
+    <option>Yemen</option>
+    <option>Zambia</option>
+    <option>Zimbabwe</option>
+</select>
+
+<label for="cityPlace">
+    City / Place
+</label>
+
+<input
+    id="cityPlace"
+    name="cityPlace"
+    type="text"
+    placeholder="Enter your city or place"
+    maxlength="100"
+>
+
+                    <label for="department">
+                        Department / Centre
+                    </label>
+
+                    <input
+                        id="department"
+                        name="department"
+                        type="text"
+                        placeholder="Your department"
+                        maxlength="150"
+                        required
+                    >
+
+
+
+                    <label for="designation">
+                        Academic designation / Status
+                    </label>
+
+                    <select
+                        id="designation"
+                        name="designation"
+                        required>
+
+                        <option value="">Select your designation</option>
+                        <option value="Faculty">Faculty</option>
+                        <option value="Research Scholar">Research Scholar</option>
+                        <option value="Postgraduate Student">Postgraduate Student</option>
+                        <option value="Undergraduate Student">Undergraduate Student</option>
+                        <option value="Independent Researcher">Independent Researcher</option>
+                        <option value="Librarian / Archivist">Librarian / Archivist</option>
+                        <option value="Other">Other</option>
+
+                    </select>
+
+                    <label for="researchInterests">
+                        Research interests
+                    </label>
+
+                    <textarea
+                        id="researchInterests"
+                        name="researchInterests"
+                        rows="3"
+                        maxlength="1000"
+                        placeholder="Describe your research interests..."
+                        required></textarea>
+
+                    <label for="usagePurpose">
+                        Purpose of using e-GranthKosh
+                    </label>
+
+                    <textarea
+                        id="usagePurpose"
+                        name="usagePurpose"
+                        rows="4"
+                        maxlength="1500"
+                        placeholder="How do you intend to use e-GranthKosh?"
+                        required></textarea>
+
+                    <label class="check terms">
+
+                        <input
+                            type="checkbox"
+                            id="terms"
+                            required
+                        >
+
+                        I confirm that the information provided is accurate.
+
+                    </label>
+
+                    <!-- Email verification confirmation -->
+
+<div id="emailVerificationConfirmation" hidden>
+
+    <label class="check terms">
+
+        <input
+            type="checkbox"
+            id="emailVerifiedConfirmationCheckbox"
+        >
+
+        Yes, I have verified my email address.
+
+    </label>
+
+</div>
+
+                    <button
+                        class="btn full"
+                        id="submitApplicationButton"
+                        type="submit">
+
+                        Submit Registration →
+
+                    </button>
+
+                    <p
+                        id="registerMessage"
+                        class="message"
+                        aria-live="polite">
+                    </p>
+
+                </form>
+
+            </div>
+
+            <p class="switch">
+                Already have an account?
+                <a href="#login" data-page="login">Log in</a>
+            </p>
+
+            <p class="disclaimer">
+                Access to e-GranthKosh is subject to administrative approval.
+            </p>
+
+        </section>
+
+    </div>
+
+</section>
+
+<!-- END OF REGISTRATION PAGE -->
+
+        
+
+
+
+<!-- =====================================
+     APPLICATION STATUS PAGE
+     ===================================== -->
+
+<section id="applicationStatus" class="page auth-page">
+
+    <div class="verification-layout">
+
+        <section class="auth-card verification-card">
+
+            <p class="eyebrow">Registration status</p>
+
+            <h2 id="applicationStatusTitle">
+                Application submitted successfully!
+            </h2>
+
+            <p
+                class="muted"
+                id="applicationStatusMessage">
+
+                Thank you for registering with e-GranthKosh.
+                Your application is awaiting administrative review.
+
+            </p>
+
+            <div class="application-status-indicator">
+
+                <span id="applicationStatusBadge">
+                    Pending Review
+                </span>
+
+            </div>
+
+            <div
+                id="rejectionReasonContainer"
+                hidden>
+
+                <h3>Review information</h3>
+
+                <p id="rejectionReason"></p>
+
+            </div>
+
+            <button
+    type="button"
+    class="btn full"
+    id="editRejectedApplicationButton"
+    hidden>
+
+    Edit and Resubmit →
+
+</button>
+
+            <p class="disclaimer">
+                You will be able to access the e-GranthKosh
+                research dashboard after your registration
+                has been approved.
+            </p>
+
+            <button
+                type="button"
+                class="btn full"
+                id="logoutStatusButton">
+
+                Sign out
+
+            </button>
+
+        </section>
+
+    </div>
+
+</section>
+
+<!-- END OF APPLICATION STATUS PAGE -->
+
+<!-- =====================================
+     APPLICATION RESUBMITTED PAGE
+     ===================================== -->
+
+<section id="applicationResubmitted" class="page auth-page">
+
+    <div class="verification-layout">
+
+        <section class="auth-card verification-card">
+
+            <p class="eyebrow">Application Update</p>
+
+            <h2>Application Resubmitted Successfully!</h2>
+
+            <p class="muted">
+                Your revised registration application has been
+                received successfully. Thank you for updating
+                your information.
+            </p>
+
+            <div class="application-status-indicator">
+                <span>Resubmitted — Pending Review</span>
+            </div>
+
+            <p>
+                Your revised application is now awaiting
+                administrative review. You will be able to
+                access the e-GranthKosh research dashboard
+                once your application is approved.
+            </p>
+
+            <p class="disclaimer">
+                You can return later and check your application
+                status by logging in with the same account.
+            </p>
+
+        </section>
+
+    </div>
+
+</section>
+
+<!-- END OF APPLICATION RESUBMITTED PAGE -->
+
+
+
+<!-- DASHBOARD PAGE -->
+<!-- =====================================
+     RESEARCHER DASHBOARD
+     LANGUAGE SELECTION
+     ===================================== -->
+
+<section id="dashboard" class="page dashboard-page">
+
+    <div class="language-dashboard-container">
+
+        <div class="language-dashboard-intro">
+
+            <p class="eyebrow">RESEARCH WORKSPACE</p>
+
+            <h1>Welcome to e-GranthKosh</h1>
+
+            <p>
+                Explore India's literary heritage through
+                digitised texts and computational research.
+                Select a language to begin.
+            </p>
+
+        </div>
+
+
+        <section class="language-selection">
+
+            <h2>Select a language</h2>
+
+            <div class="language-choice-grid">
+
+                <!-- BENGALI COLLECTION -->
+
+                <a
+                    href="#bengaliCollection"
+                    class="language-card"
+                    data-page="bengaliCollection">
+
+                    <span class="language-script" lang="bn">
+                        বাংলা
+                    </span>
+
+                    <h3>Bengali Collection</h3>
+
+                    <p>
+                        Explore digitised Bengali literature,
+                        authors, books and archival texts.
+                    </p>
+
+                    <span class="language-explore">
+                        Explore collection →
+                    </span>
+
+                </a>
+
+
+                <!-- ODIA COLLECTION -->
+
+                <a
+                    href="#odiaCollection"
+                    class="language-card"
+                    data-page="odiaCollection">
+
+                    <span class="language-script" lang="or">
+                        ଓଡ଼ିଆ
+                    </span>
+
+                    <h3>Odia Collection</h3>
+
+                    <p>
+                        Explore digitised Odia literature,
+                        authors, books and archival texts.
+                    </p>
+
+                    <span class="language-explore">
+                        Explore collection →
+                    </span>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     BENGALI COLLECTION PAGE
+     ===================================== -->
+
+<section id="bengaliCollection" class="page dashboard-page">
+
+    <div class="language-collection-page">
+
+        <a href="#dashboard" data-page="dashboard">
+            ← Back to language selection
+        </a>
+
+        <p class="eyebrow">BENGALI COLLECTION</p>
+
+        <h1 lang="bn">বাংলা সাহিত্য</h1>
+
+        <h2>Bengali Literary Collection</h2>
+
+        <p>
+            Explore the digitised literary heritage of the
+            Bengali language.
+        </p>
+
+        <div class="collection-placeholder">
+            Bengali texts, authors and collections will
+            appear here.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     ODIA COLLECTION PAGE
+     ===================================== -->
+
+<section id="odiaCollection" class="page dashboard-page">
+
+    <div class="language-collection-page">
+
+        <a href="#dashboard" data-page="dashboard">
+            ← Back to language selection
+        </a>
+
+        <p class="eyebrow">ODIA COLLECTION</p>
+
+        <h1 lang="or">ଓଡ଼ିଆ ସାହିତ୍ୟ</h1>
+
+        <h2>Odia Literary Collection</h2>
+
+        <p>
+            Explore the digitised literary heritage of the
+            Odia language.
+        </p>
+
+        <div class="collection-placeholder">
+            Odia texts, authors and collections will
+            appear here.
+        </div>
+
+    </div>
+
+</section>
+
+
 <!-- END OF DASHBOARD PAGE -->
 
     </main>
@@ -669,9 +1773,13 @@
 
             <div class="social-icons">
 
-    <a href="#" aria-label="Instagram">
-        <img src="Logos/instagram.svg" alt="Instagram">
-    </a>
+    <a
+    href="https://www.instagram.com/iitd.dh/?hl=en"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Instagram">
+    <img src="Logos/instagram.svg" alt="Instagram">
+</a>
 
     <a href="#" aria-label="Facebook">
         <img src="Logos/facebook.svg" alt="Facebook">
@@ -693,9 +1801,12 @@
             </span> -->
 
         </a>
-
-        <span>Contact: <a>demo-mail@iitd.ac.in</a></span>
-
+<span>
+    Contact:
+    <a href="mailto:egranthkosh@gmail.com">
+        egranthkosh@gmail.com
+    </a>
+</span>
         <!-- JavaScript inserts the current year -->
         <span>
             © <span id="year"></span> e-GranthKosh
