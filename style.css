@@ -1918,3 +1918,20 @@ body.admin-view footer {
 #adminPasswordReset .auth-card .switch {
     margin-top: 24px;
 }
+
+/* Stylish typography for homepage book cover */
+
+.manuscript h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+    color: #593b38;
+}
+
+.manuscript h2 span {
+    color: #87504b;
+    font-style: italic;
+    font-weight: 500;
+}
